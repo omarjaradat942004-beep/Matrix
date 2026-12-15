@@ -21,10 +21,12 @@ if __name__ == "__main__":
         print("Install with pip: pip install -r requirements.txt")
         print("Or with Poetry: poetry install")
         sys.exit(1)
-
-    print(f"[OK] pandas {pd.__version__} - Data manipulation ready")
-    print(f"[OK] numpy {np.__version__} - Numerical computation ready")
-    print(f"[OK] matplotlib {matplot.__version__} - Visualization ready\n")
+    if ("pandas" not in missing):
+        print(f"[OK] pandas {pd.__version__} - Data manipulation ready")
+    if ("numpy" not in missing):
+        print(f"[OK] numpy {np.__version__} - Numerical computation ready")
+    if ("matplotlib" not in missing):
+        print(f"[OK] matplotlib {matplot.__version__} - Visualization ready\n")
     rng = np.random.default_rng(42)
 
     data = {
@@ -52,7 +54,8 @@ if __name__ == "__main__":
 
     print("poetry is more advanced it gives you more options to save ")
     print("your packages versions through the lock file and creates ")
-    print("for you a number of files like Readme.md, test, src, pyproject.toml")
+    print("for you a number of files like Readme.md,"
+          " test, src, pyproject.toml")
 
     print("it creates for you a VE(Virtual Environment)")
     print("it dependencies exit in a list inside the pyproject.toml file")
@@ -66,5 +69,4 @@ if __name__ == "__main__":
     print("then after configring the info like dependencies")
     print("write [poetry install] this will creates"
           "the VE and insatll the packages")
-
     print("simple put its more advanced")
