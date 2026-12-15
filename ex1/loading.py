@@ -3,16 +3,20 @@ import importlib
 
 
 if __name__ == "__main__":
-
     missing = []
+    modules = {}
+
+    descriptions = {
+        "pandas": "Data manipulation ready",
+        "numpy": "Numerical computation ready",
+        "matplotlib": "Visualization ready",
+    }
 
     for name in ["pandas", "numpy", "matplotlib"]:
         try:
-            np = importlib.import_module("numpy")
-            pd = importlib.import_module("pandas")
-            plt = importlib.import_module("matplotlib.pyplot")
-            matplot = importlib.import_module("matplotlib")
-
+            module = importlib.import_module(name)
+            modules[name] = module
+            print(f"[OK] {name} {module.__version__} - {descriptions[name]}")
         except ImportError:
             print(f"[MISSING] {name}")
             missing.append(name)
@@ -21,12 +25,10 @@ if __name__ == "__main__":
         print("Install with pip: pip install -r requirements.txt")
         print("Or with Poetry: poetry install")
         sys.exit(1)
-    if ("pandas" not in missing):
-        print(f"[OK] pandas {pd.__version__} - Data manipulation ready")
-    if ("numpy" not in missing):
-        print(f"[OK] numpy {np.__version__} - Numerical computation ready")
-    if ("matplotlib" not in missing):
-        print(f"[OK] matplotlib {matplot.__version__} - Visualization ready\n")
+
+    pd = modules["pandas"]
+    np = modules["numpy"]
+    plt = importlib.import_module("matplotlib.pyplot")
     rng = np.random.default_rng(42)
 
     data = {
