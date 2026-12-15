@@ -1,6 +1,12 @@
 import os
 import sys
-from dotenv import load_dotenv
+try:
+    from dotenv import load_dotenv
+    print("[OK] dotenv load_dotenv ready")
+except ImportError:
+    print("Install with pip: pip install dotenv")
+    print("Or with Poetry: poetry add dotenv")
+    sys.exit(1)
 
 if __name__ == "__main__":
     var = load_dotenv()
