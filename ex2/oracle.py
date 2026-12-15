@@ -3,7 +3,7 @@ import sys
 from dotenv import load_dotenv
 
 if __name__ == "__main__":
-    load_dotenv()
+    var = load_dotenv()
 
     REQUIRED = [
         "MATRIX_MODE",
@@ -52,7 +52,7 @@ if __name__ == "__main__":
     print("\nEnvironment security check:")
     print("[OK] No hardcoded secrets detected")
 
-    if os.path.exists(".env"):
+    if (var):
         print("[OK] .env file properly configured")
     else:
         print("[WARN] No .env file found, using system environment")

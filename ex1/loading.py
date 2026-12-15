@@ -58,11 +58,14 @@ if __name__ == "__main__":
     df = pd.DataFrame(data)
     df["Age"] = rng.integers(18, 70, 1000)
     print(df)
+    print(df.describe())
 
     plt.plot(df["Age"], df["Gpa"])
     plt.xlabel("Age")
     plt.ylabel("GPA")
     plt.savefig("matrix_analysis.png")
+    print("Analysis complete!")
+    print("Results saved to: matrix_analysis.png")
     plt.close()
 
     print("\n=== pip vs Poetry ===")

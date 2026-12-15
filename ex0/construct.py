@@ -14,6 +14,8 @@ if __name__ == "__main__":
         print("source matrix_env/bin/activate # On Unix")
         print("matrix_env\\Scripts\\activate # On Windows\n")
         print("Then run this program again.")
+        print("Package installation path:")
+        print(getsitepackages()[0])
 
     else:
         print("MATRIX STATUS: Welcome to the construct")
