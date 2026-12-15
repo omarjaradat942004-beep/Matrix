@@ -5,6 +5,7 @@ import importlib
 if __name__ == "__main__":
     missing = []
     modules = {}
+    installed = {}
 
     descriptions = {
         "pandas": "Data manipulation ready",
@@ -16,6 +17,7 @@ if __name__ == "__main__":
         try:
             module = importlib.import_module(name)
             modules[name] = module
+            installed[name] = module.__version__
             print(f"[OK] {name} {module.__version__} - {descriptions[name]}")
         except ImportError:
             print(f"[MISSING] {name}")
@@ -26,18 +28,35 @@ if __name__ == "__main__":
         print("Or with Poetry: poetry install")
         sys.exit(1)
 
+    def compare_versions(installed: dict[str, str],
+                         required: dict[str, str]) -> None:
+        print("\nComparing versions:")
+        for name, wanted in required.items():
+            found = installed[name]
+            if found == wanted:
+                print(f"[OK] {name}: {found}")
+            else:
+                print(f"[DIFFERENT] {name}: "
+                      f"required {wanted}, installed {found}")
+
+    compare_versions(installed, {
+        "pandas": "3.1.2",
+        "numpy": "2.5.5",
+        "matplotlib": "3.11.2",
+    })
+
     pd = modules["pandas"]
     np = modules["numpy"]
     plt = importlib.import_module("matplotlib.pyplot")
     rng = np.random.default_rng(42)
 
     data = {
-        "Grades": rng.normal(50, 10, 100),
-        "Gpa": np.round(rng.normal(3, 1, 100), 1)
+        "Grades": rng.normal(50, 10, 1000),
+        "Gpa": np.round(rng.normal(3, 1, 1000), 1)
     }
 
     df = pd.DataFrame(data)
-    df["Age"] = rng.integers(18, 70, 100)
+    df["Age"] = rng.integers(18, 70, 1000)
     print(df)
 
     plt.plot(df["Age"], df["Gpa"])
@@ -46,29 +65,14 @@ if __name__ == "__main__":
     plt.savefig("matrix_analysis.png")
     plt.close()
 
-    print("Results saved to: matrix_analysis.png")
-
-    print("***[difference between pip and Poetry dependency management]***\n")
-    print("pip is a simple package manager how to it works ")
-    print("pip can read from files that contain dependencies ")
-    print("by the command pip install -r [file_name.txt]")
-    print("it install all packages with their versions\n")
-
-    print("poetry is more advanced it gives you more options to save ")
-    print("your packages versions through the lock file and creates ")
-    print("for you a number of files like Readme.md,"
-          " test, src, pyproject.toml")
-
-    print("it creates for you a VE(Virtual Environment)")
-    print("it dependencies exit in a list inside the pyproject.toml file")
-    print("the file is written in the toml f"
-          "ormat [Tom's Obvious Minimal Language]")
-
-    print("it also contains sections for the project properties such as")
-    print("name, version, author etc")
-
-    print("to use it creates a toml file using [poetry init]")
-    print("then after configring the info like dependencies")
-    print("write [poetry install] this will creates"
-          "the VE and insatll the packages")
-    print("simple put its more advanced")
+    print("\n=== pip vs Poetry ===")
+    print("pip:")
+    print("dependencies listed in requirements.txt")
+    print("install with: pip install -r requirements.txt")
+    print("you create and activate the virtual env yourself")
+    print("Poetry:")
+    print("dependencies listed in pyproject.toml")
+    print("exact versions locked in poetry.lock")
+    print("install with: poetry install")
+    print("creates and manages the virtual env for you")
+    print("run with: poetry run python loading.py")
