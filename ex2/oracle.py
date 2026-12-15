@@ -41,7 +41,7 @@ else:
     print("Zion Network: Online")
 
 print("\nEnvironment security check:")
-print("[OK] No hardcoded secrets detected")
+print("[OK] No hardcoded secrets deImport dotenv could not be resolvedtected")
 if os.path.exists(".env"):
     print("[OK] .env file properly configured")
 else:
